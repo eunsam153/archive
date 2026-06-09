@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARCHI-VERSE | 건축 설계 포트폴리오</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans KR, Playfair Display -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Noto Sans KR', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            stone: {
+              950: '#0c0a09',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 여백의 미와 공간감을 강조하는 커스텀 스타일 */
+    .font-serif-italic {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+    }
+    /* 숨겨진 스크롤바 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-neutral-50 text-stone-900 font-sans selection:bg-stone-900 selection:text-white antialiased">
+
+  <!-- 네비게이션 바 -->
+  <nav class="fixed top-0 left-0 w-full bg-white/80 backdrop-blur-md z-40 border-b border-stone-100 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="#" class="text-xl font-medium tracking-widest font-serif">STUDIO_O</a>
+      
+      <!-- 데스크톱 메뉴 -->
+      <div class="hidden md:flex items-center space-x-12 text-sm tracking-wider text-stone-600 font-light">
+        <a href="#about" class="hover:text-stone-950 transition-colors">PHILOSOPHY</a>
+        <a href="#projects" class="hover:text-stone-950 transition-colors">PROJECTS</a>
+        <a href="#profile" class="hover:text-stone-950 transition-colors">PROFILE</a>
+        <a href="#contact" class="hover:text-stone-950 transition-colors">CONTACT</a>
+      </div>
+
+      <!-- 모바일 메뉴 버튼 -->
+      <button onclick="toggleMobileMenu()" class="md:hidden text-stone-900 focus:outline-none">
+        <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 모바일 메뉴 오버레이 -->
+  <div id="mobile-menu" class="fixed inset-0 bg-stone-950/95 z-30 flex flex-col justify-center items-center space-y-8 text-white text-lg tracking-widest opacity-0 pointer-events-none transition-all duration-500">
+    <a href="#about" onclick="toggleMobileMenu()" class="hover:text-stone-400 transition-colors font-light">PHILOSOPHY</a>
+    <a href="#projects" onclick="toggleMobileMenu()" class="hover:text-stone-400 transition-colors font-light">PROJECTS</a>
+    <a href="#profile" onclick="toggleMobileMenu()" class="hover:text-stone-400 transition-colors font-light">PROFILE</a>
+    <a href="#contact" onclick="toggleMobileMenu()" class="hover:text-stone-400 transition-colors font-light">CONTACT</a>
+  </div>
+
+  <!-- Hero 섹션 (메인 화면) -->
+  <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-stone-950 text-white">
+    <!-- 배경 추상 구조물 (건축적 미니멀 데코) -->
+    <div class="absolute inset-0 opacity-20 pointer-events-none">
+      <div class="absolute top-1/4 left-1/10 w-[1px] h-3/5 bg-gradient-to-b from-white to-transparent"></div>
+      <div class="absolute top-1/3 left-1/4 w-[1px] h-1/2 bg-gradient-to-b from-white to-transparent"></div>
+      <div class="absolute top-1/2 left-1/2 w-[1px] h-1/3 bg-gradient-to-b from-white to-transparent"></div>
+      <div class="absolute right-1/4 top-1/4 w-96 h-96 border border-stone-800 rounded-full"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 w-full relative z-10 py-12 flex flex-col justify-between min-h-[80vh]">
+      <div><!-- Spacer --></div>
+      
+      <div class="max-w-4xl">
+        <span class="text-stone-400 text-xs tracking-widest uppercase block mb-4 font-mono">Architectural Portfolio</span>
+        <h1 class="text-4xl md:text-7xl font-light tracking-tight leading-tight mb-8">
+          공간은 삶을 담는 그릇이며, <br>
+          <span class="font-serif italic font-normal text-stone-300">시간을 수놓는 예술</span>입니다.
+        </h1>
+        <p class="text-stone-400 text-sm md:text-base font-light leading-relaxed max-w-xl">
+          빛의 궤적을 쫓고 바람의 길을 터주며, 대지가 품은 고유한 속삭임에 귀를 기울입니다. 머무는 이의 온기가 스며들 때 비로소 완성되는 정갈하고 사려 깊은 구조를 제안합니다.
+        </p>
+      </div>
+
+      <div class="flex items-center space-x-6 mt-12 md:mt-0">
+        <a href="#projects" class="group flex items-center space-x-3 text-sm tracking-wider text-white border-b border-white pb-2 hover:border-stone-400 hover:text-stone-300 transition-all">
+          <span>작품 보기</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"></i>
+        </a>
+        <a href="#contact" class="text-sm tracking-wider text-stone-400 hover:text-white transition-colors pb-2">
+          협업 문의
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Philosophy 섹션 -->
+  <section id="about" class="py-32 bg-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+        
+        <!-- 왼쪽: 철학적 소개 텍스트 -->
+        <div class="lg:col-span-7 space-y-8">
+          <span class="text-stone-400 text-xs tracking-widest uppercase block font-mono">Philosophy</span>
+          <h2 class="text-3xl md:text-5xl font-light tracking-tight text-stone-900 leading-tight">
+            자연과 인간, 그리고<br>기하학이 이루는 가장 정교한 균형
+          </h2>
+          <div class="h-[1px] w-20 bg-stone-900"></div>
+          <p class="text-stone-600 text-base font-light leading-relaxed">
+            건축은 단순히 형태를 세우는 작업이 아닙니다. 대지가 지닌 기억과 주변 풍경의 조화를 헤아리며, 보이지 않는 무형의 공기마저 설계의 일부로 품어내는 일입니다.
+          </p>
+          <p class="text-stone-600 text-base font-light leading-relaxed">
+            늘 저를 신뢰하고 발걸음을 맞춰주시는 건축주분들 덕분에, 제 고민의 흔적들은 비로소 세상에 단 하나뿐인 온기 서린 집이 되고, 삶의 터전이 됩니다. 그 고마운 인연에 보답하고자, 저는 매 순간 유행에 휩쓸리지 않고 백 년을 버텨낼 격조 높은 공간을 빚어냅니다.
+          </p>
+          
+          <div class="grid grid-cols-2 gap-8 pt-6">
+            <div>
+              <h4 class="text-2xl font-serif text-stone-900 mb-2">01 / 비움</h4>
+              <p class="text-stone-500 text-xs leading-relaxed font-light">덜어낼수록 풍성해지는 미니멀리즘과 여백의 가치를 설계합니다.</p>
+            </div>
+            <div>
+              <h4 class="text-2xl font-serif text-stone-900 mb-2">02 / 조화</h4>
+              <p class="text-stone-500 text-xs leading-relaxed font-light">창을 통해 흐르는 빛과 바람, 계절의 변화를 내부로 끌어안습니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 오른쪽: 세련된 기하학적 형상의 목업 카드 -->
+        <div class="lg:col-span-5 relative flex justify-center">
+          <div class="relative w-80 h-[480px] bg-stone-900 rounded-2xl overflow-hidden shadow-2xl group">
+            <!-- 임의의 기하학적 건축 구조 드로잉을 가정한 수작업 일러스트 데코 -->
+            <div class="absolute inset-0 bg-stone-950 flex flex-col justify-between p-8 text-white z-10">
+              <div class="space-y-4">
+                <p class="font-serif text-stone-400 tracking-wider">Concept Sketch</p>
+                <div class="w-full h-40 border border-stone-800/80 rounded flex items-center justify-center overflow-hidden">
+                  <!-- SVG로 미니멀한 건축 단면도 그리기 -->
+                  <svg viewBox="0 0 100 100" class="w-24 h-24 stroke-stone-600 fill-none stroke-1">
+                    <rect x="10" y="40" width="80" height="50" />
+                    <line x1="10" y1="40" x2="50" y2="10" />
+                    <line x1="50" y1="10" x2="90" y2="40" />
+                    <circle cx="50" cy="50" r="12" />
+                    <line x1="10" y1="90" x2="90" y2="90" />
+                  </svg>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <span class="text-xs text-stone-400 block font-mono">SECTION STUDY</span>
+                <p class="text-sm font-light text-stone-300 leading-relaxed">
+                  대지의 경사를 거스르지 않고, 지형과 하나가 되는 독창적인 스텝형 주거 유닛 제안서.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects 섹션 -->
+  <section id="projects" class="py-32 bg-stone-50">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div>
+          <span class="text-stone-400 text-xs tracking-widest uppercase block mb-4 font-mono">Selected Works</span>
+          <h2 class="text-3xl md:text-5xl font-light tracking-tight text-stone-900">진행한 프로젝트</h2>
+        </div>
+        <!-- 필터 탭 -->
+        <div id="project-filters" class="flex flex-wrap gap-2 text-xs tracking-wider">
+          <button onclick="filterProjects('all')" class="filter-btn px-4 py-2 rounded-full bg-stone-900 text-white font-medium transition-all">ALL</button>
+          <button onclick="filterProjects('residential')" class="filter-btn px-4 py-2 rounded-full border border-stone-200 text-stone-600 hover:border-stone-900 transition-all">RESIDENTIAL</button>
+          <button onclick="filterProjects('commercial')" class="filter-btn px-4 py-2 rounded-full border border-stone-200 text-stone-600 hover:border-stone-900 transition-all">COMMERCIAL</button>
+          <button onclick="filterProjects('cultural')" class="filter-btn px-4 py-2 rounded-full border border-stone-200 text-stone-600 hover:border-stone-900 transition-all">CULTURAL</button>
+        </div>
+      </div>
+
+      <!-- 프로젝트 그리드 -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- JS로 동적 생성할 수도 있지만 초기 렌더링 속도와 신뢰성을 위해 마크업 배치 및 동적 필터 처리 -->
+        
+        <!-- Project 1 -->
+        <div class="project-item group cursor-pointer bg-white border border-stone-100 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500" data-category="residential" onclick="openProjectModal(0)">
+          <div class="relative h-64 overflow-hidden bg-stone-200 flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-16 h-16 opacity-30 text-stone-600 fill-none stroke-1">
+              <rect x="20" y="20" width="60" height="60" />
+              <line x1="20" y1="20" x2="80" y2="80" />
+              <line x1="80" y1="20" x2="20" y2="80" />
+            </svg>
+            <span class="absolute bottom-4 left-4 bg-stone-950 text-white text-[10px] tracking-widest px-3 py-1 rounded">Residential</span>
+          </div>
+          <div class="p-6">
+            <p class="text-stone-400 text-xs font-mono mb-2">2025 / 양평</p>
+            <h3 class="text-lg font-light text-stone-900 mb-2 group-hover:text-stone-600 transition-colors">여백의 가로막 (Hillside Pavilion)</h3>
+            <p class="text-stone-500 text-xs font-light line-clamp-2">산자락의 경사 지형을 그대로 품에 안고 설계한 주거용 파빌리온. 내부와 외부의 경계를 흐려 차경을 극대화했습니다.</p>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-item group cursor-pointer bg-white border border-stone-100 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500" data-category="commercial" onclick="openProjectModal(1)">
+          <div class="relative h-64 overflow-hidden bg-stone-200 flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-16 h-16 opacity-30 text-stone-600 fill-none stroke-1">
+              <polygon points="50,15 90,85 10,85" />
+            </svg>
+            <span class="absolute bottom-4 left-4 bg-stone-950 text-white text-[10px] tracking-widest px-3 py-1 rounded">Commercial</span>
+          </div>
+          <div class="p-6">
+            <p class="text-stone-400 text-xs font-mono mb-2">2024 / 성수</p>
+            <h3 class="text-lg font-light text-stone-900 mb-2 group-hover:text-stone-600 transition-colors">콘크리트 온실 (Urban Monolith)</h3>
+            <p class="text-stone-500 text-xs font-light line-clamp-2">복잡한 도심 한가운데 우뚝 솟은 미니멀한 노출 콘크리트 사옥. 내정(중정)을 활용해 도심 속 풍성한 빛의 축제를 벌입니다.</p>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-item group cursor-pointer bg-white border border-stone-100 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500" data-category="cultural" onclick="openProjectModal(2)">
+          <div class="relative h-64 overflow-hidden bg-stone-200 flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-16 h-16 opacity-30 text-stone-600 fill-none stroke-1">
+              <circle cx="50" cy="50" r="35" />
+              <circle cx="50" cy="50" r="15" />
+            </svg>
+            <span class="absolute bottom-4 left-4 bg-stone-950 text-white text-[10px] tracking-widest px-3 py-1 rounded">Cultural</span>
+          </div>
+          <div class="p-6">
+            <p class="text-stone-400 text-xs font-mono mb-2">2024 / 제주</p>
+            <h3 class="text-lg font-light text-stone-900 mb-2 group-hover:text-stone-600 transition-colors">빛의 우물 도서관 (Light Well Library)</h3>
+            <p class="text-stone-500 text-xs font-light line-clamp-2">제주의 거친 바람과 돌의 질감을 오롯이 해석한 문화 공간. 깊은 우물 형태의 천창에서 떨어지는 은은한 빛이 평온을 더합니다.</p>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="project-item group cursor-pointer bg-white border border-stone-100 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500" data-category="residential" onclick="openProjectModal(3)">
+          <div class="relative h-64 overflow-hidden bg-stone-200 flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-16 h-16 opacity-30 text-stone-600 fill-none stroke-1">
+              <rect x="20" y="30" width="60" height="40" rx="5" />
+              <line x1="10" y1="50" x2="90" y2="50" />
+            </svg>
+            <span class="absolute bottom-4 left-4 bg-stone-950 text-white text-[10px] tracking-widest px-3 py-1 rounded">Residential</span>
+          </div>
+          <div class="p-6">
+            <p class="text-stone-400 text-xs font-mono mb-2">2023 / 판교</p>
+            <h3 class="text-lg font-light text-stone-900 mb-2 group-hover:text-stone-600 transition-colors">숨바꼭질 집 (The Courtyard House)</h3>
+            <p class="text-stone-500 text-xs font-light line-clamp-2">가족 구성원의 사생활을 엄격히 보호하면서도, 중정을 중심으로 소통과 온기가 이어지도록 정교하게 레이어링된 단독주택.</p>
+          </div>
+        </div>
+
+        <!-- Project 5 -->
+        <div class="project-item group cursor-pointer bg-white border border-stone-100 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500" data-category="commercial" onclick="openProjectModal(4)">
+          <div class="relative h-64 overflow-hidden bg-stone-200 flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-16 h-16 opacity-30 text-stone-600 fill-none stroke-1">
+              <path d="M20,80 L50,20 L80,80 Z" />
+              <line x1="35" y1="50" x2="65" y2="50" />
+            </svg>
+            <span class="absolute bottom-4 left-4 bg-stone-950 text-white text-[10px] tracking-widest px-3 py-1 rounded">Commercial</span>
+          </div>
+          <div class="p-6">
+            <p class="text-stone-400 text-xs font-mono mb-2">2023 / 삼청동</p>
+            <h3 class="text-lg font-light text-stone-900 mb-2 group-hover:text-stone-600 transition-colors">한옥의 격자 갤러리 (Grid & Gable)</h3>
+            <p class="text-stone-500 text-xs font-light line-clamp-2">전통 한옥이 품은 서까래와 처마의 고즈넉한 비례를 재해석하여 현대적인 철골 구조와 유리 매스로 담아낸 명품 복합 브랜드 쇼룸.</p>
+          </div>
+        </div>
+
+        <!-- Project 6 -->
+        <div class="project-item group cursor-pointer bg-white border border-stone-100 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500" data-category="cultural" onclick="openProjectModal(5)">
+          <div class="relative h-64 overflow-hidden bg-stone-200 flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-16 h-16 opacity-30 text-stone-600 fill-none stroke-1">
+              <rect x="30" y="10" width="40" height="80" />
+              <line x1="30" y1="30" x2="70" y2="30" />
+              <line x1="30" y1="60" x2="70" y2="60" />
+            </svg>
+            <span class="absolute bottom-4 left-4 bg-stone-950 text-white text-[10px] tracking-widest px-3 py-1 rounded">Cultural</span>
+          </div>
+          <div class="p-6">
+            <p class="text-stone-400 text-xs font-mono mb-2">2022 / 평창</p>
+            <h3 class="text-lg font-light text-stone-900 mb-2 group-hover:text-stone-600 transition-colors">고원 미술관 (Plateau Musee)</h3>
+            <p class="text-stone-500 text-xs font-light line-clamp-2">안개 자욱한 대관령의 원시림을 훼손하지 않고 자연스럽게 얹어놓은 유기적 동선과 노출 콘크리트 패널 미술관.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Profile & Career 섹션 -->
+  <section id="profile" class="py-32 bg-white border-t border-stone-100">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+        <!-- 왼쪽: 프로필 개요 -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-stone-400 text-xs tracking-widest uppercase block font-mono">Profile</span>
+          <h2 class="text-3xl md:text-5xl font-light tracking-tight text-stone-900">오 승 우 <br><span class="font-serif italic font-normal text-stone-500">Seungwoo Oh</span></h2>
+          <p class="text-stone-500 text-sm tracking-wider font-light">Lead Architect, STUDIO_O 대표 소장</p>
+          
+          <div class="h-[1px] w-12 bg-stone-900"></div>
+
+          <p class="text-stone-600 text-sm font-light leading-relaxed">
+            한옥의 서정성과 대지가 품은 고유의 문맥(Context)을 소중히 여깁니다. 현대적이고 절제된 공간 안에, 계절마다 달라지는 따뜻한 자연의 파노라마를 스며들게 하는 공간을 짓고자 애씁니다.
+          </p>
+          
+          <div class="space-y-2 pt-4">
+            <div class="flex items-center space-x-3 text-xs text-stone-500">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              <span>seungwoo@studio-o.com</span>
+            </div>
+            <div class="flex items-center space-x-3 text-xs text-stone-500">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+              <span>+82 (0)2-1234-5678</span>
+            </div>
+            <div class="flex items-center space-x-3 text-xs text-stone-500">
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+              <span>서울특별시 종로구 삼청로 123-4</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 오른쪽: 타임라인 이력 -->
+        <div class="lg:col-span-7 space-y-12">
+          <!-- 학력 및 경력 -->
+          <div>
+            <h3 class="text-lg tracking-wider text-stone-900 font-medium mb-6 uppercase border-b border-stone-100 pb-2 font-mono">EXPERIENCE</h3>
+            <div class="space-y-6">
+              <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-1">
+                <div>
+                  <h4 class="text-stone-900 text-sm font-medium">STUDIO_O 설립 / 대표 소장</h4>
+                  <p class="text-stone-500 text-xs font-light">단독 주택 및 소규모 상업시설 설계 및 자문</p>
+                </div>
+                <span class="text-stone-400 text-xs font-mono">2021 — PRESENT</span>
+              </div>
+              <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-1">
+                <div>
+                  <h4 class="text-stone-900 text-sm font-medium">K-Architects & Partners</h4>
+                  <p class="text-stone-500 text-xs font-light">도시 재생 프로젝트 및 문화 공간 기획 설계 팀장</p>
+                </div>
+                <span class="text-stone-400 text-xs font-mono">2015 — 2021</span>
+              </div>
+              <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-1">
+                <div>
+                  <h4 class="text-stone-900 text-sm font-medium">프랑스 파리 국립고등건축학교 (ENSAPVS)</h4>
+                  <p class="text-stone-500 text-xs font-light">건축학 석사 학위 취득</p>
+                </div>
+                <span class="text-stone-400 text-xs font-mono">2010 — 2013</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 수상내역 및 학회활동 -->
+          <div>
+            <h3 class="text-lg tracking-wider text-stone-900 font-medium mb-6 uppercase border-b border-stone-100 pb-2 font-mono">AWARDS & EXH</h3>
+            <div class="space-y-6">
+              <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-1">
+                <div>
+                  <h4 class="text-stone-900 text-sm font-medium">젊은 건축가상 (Minister's Award)</h4>
+                  <p class="text-stone-500 text-xs font-light">문화체육관광부 주최, 주거 및 도심 상업시설의 유기적 연계성 호평</p>
+                </div>
+                <span class="text-stone-400 text-xs font-mono">2024</span>
+              </div>
+              <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-1">
+                <div>
+                  <h4 class="text-stone-900 text-sm font-medium">대한민국 공간문화대상 우수상</h4>
+                  <p class="text-stone-500 text-xs font-light">'콘크리트 온실 (Urban Monolith)' 프로젝트 선정</p>
+                </div>
+                <span class="text-stone-400 text-xs font-mono">2023</span>
+              </div>
+              <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-1">
+                <div>
+                  <h4 class="text-stone-900 text-sm font-medium">한국건축가협회상 BEST 7</h4>
+                  <p class="text-stone-500 text-xs font-light">'여백의 가로막' 설계 혁신성 및 조경과의 연동성 인정</p>
+                </div>
+                <span class="text-stone-400 text-xs font-mono">2022</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact 섹션 -->
+  <section id="contact" class="py-32 bg-stone-950 text-white relative">
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+        
+        <!-- 왼쪽: 문의 유도 -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-stone-400 text-xs tracking-widest uppercase block font-mono">Get in touch</span>
+          <h2 class="text-3xl md:text-5xl font-light tracking-tight">공간의 동반자가 <br>되어 드리겠습니다</h2>
+          <div class="h-[1px] w-12 bg-white"></div>
+          <p class="text-stone-400 text-sm font-light leading-relaxed max-w-sm">
+            소박한 내 집 짓기부터 감각적인 상업 매장, 대형 복합 문화센터까지. 마음 깊이 담아둔 생각들을 들려주세요. 진심을 나누어 이상을 구체적 공간으로 실현해 드립니다.
+          </p>
+          <div class="pt-4 text-xs text-stone-400">
+            * 3영업일 이내에 세심하게 검토하여 회신해 드립니다.
+          </div>
+        </div>
+
+        <!-- 오른쪽: 폼 양식 -->
+        <div class="lg:col-span-7">
+          <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-stone-400 text-xs tracking-wider mb-2" for="clientName">성함 / 의뢰처 *</label>
+                <input required type="text" id="clientName" class="w-full bg-stone-900 border-b border-stone-700 text-white px-0 py-3 focus:outline-none focus:border-white text-sm font-light transition-colors">
+              </div>
+              <div>
+                <label class="block text-stone-400 text-xs tracking-wider mb-2" for="clientEmail">이메일 주소 *</label>
+                <input required type="email" id="clientEmail" class="w-full bg-stone-900 border-b border-stone-700 text-white px-0 py-3 focus:outline-none focus:border-white text-sm font-light transition-colors">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-stone-400 text-xs tracking-wider mb-2" for="projectType">프로젝트 유형</label>
+                <select id="projectType" class="w-full bg-stone-900 border-b border-stone-700 text-stone-300 px-0 py-3 focus:outline-none focus:border-white text-sm font-light transition-colors">
+                  <option value="residential">주거 공간 (Residential)</option>
+                  <option value="commercial">상업 공간 (Commercial)</option>
+                  <option value="cultural">문화/교육 공간 (Cultural)</option>
+                  <option value="renovation">리노베이션/컨설팅 (Renovation)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-stone-400 text-xs tracking-wider mb-2" for="projectBudget">예상 대지 규모 / 예산 범위</label>
+                <input type="text" id="projectBudget" placeholder="예: 대지 60평 / 미정" class="w-full bg-stone-900 border-b border-stone-700 text-white px-0 py-3 focus:outline-none focus:border-white text-sm font-light placeholder-stone-600 transition-colors">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-stone-400 text-xs tracking-wider mb-2" for="projectMessage">문의 내용 및 비전 *</label>
+              <textarea required id="projectMessage" rows="4" placeholder="바라시는 집의 모습이나 설계하고자 하는 공간의 가치에 대해 자유롭게 들려주세요." class="w-full bg-stone-900 border-b border-stone-700 text-white px-0 py-3 focus:outline-none focus:border-white text-sm font-light placeholder-stone-600 transition-colors resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full md:w-auto px-8 py-4 bg-white text-stone-950 font-medium tracking-widest text-xs uppercase hover:bg-stone-200 transition-colors duration-300 flex items-center justify-center space-x-3">
+              <span>설계 상담 신청하기</span>
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+          </form>
+
+          <!-- 성공 메시지 박스 -->
+          <div id="successBox" class="hidden mt-6 bg-emerald-950/40 border border-emerald-500/40 text-emerald-200 p-6 rounded-lg flex items-start space-x-3 transition-opacity duration-500">
+            <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400 flex-shrink-0 mt-1"></i>
+            <div>
+              <h4 class="font-medium text-sm">문의가 성공적으로 전달되었습니다</h4>
+              <p class="text-xs text-emerald-300/80 mt-1">보내주신 고귀한 비전을 정성스레 검토한 뒤 기재해주신 이메일로 곧 연락드리겠습니다.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer class="bg-stone-950 border-t border-stone-900 py-12 text-stone-500 text-xs tracking-wider">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+      <div>
+        <p class="font-serif text-white tracking-widest text-sm mb-2">STUDIO_O</p>
+        <p class="font-light">© 2026 STUDIO_O. All Rights Reserved. 설계 사무소 등록번호 제 123-45-67890호</p>
+      </div>
+      <div class="flex space-x-6">
+        <a href="#" class="hover:text-white transition-colors">Instagram</a>
+        <a href="#" class="hover:text-white transition-colors">Pinterest</a>
+        <a href="#" class="hover:text-white transition-colors">ArchDaily</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 프로젝트 상세 보기 모달 -->
+  <div id="projectModal" class="fixed inset-0 bg-stone-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4 md:p-12 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="bg-white text-stone-900 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto no-scrollbar shadow-2xl relative">
+      <!-- 닫기 버튼 -->
+      <button onclick="closeProjectModal()" class="absolute top-6 right-6 text-stone-900 hover:text-stone-600 focus:outline-none z-10">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        <!-- 모달 왼쪽: 도식화 일러스트 -->
+        <div class="md:col-span-6 bg-stone-100 min-h-[300px] flex items-center justify-center p-8 border-b md:border-b-0 md:border-r border-stone-100">
+          <div id="modalVisual" class="w-full flex items-center justify-center">
+            <!-- 수식/도형 다이어그램 들어갈 공간 -->
+          </div>
+        </div>
+
+        <!-- 모달 오른쪽: 상세 정보 -->
+        <div class="md:col-span-6 p-8 md:p-12 flex flex-col justify-between">
+          <div>
+            <span id="modalCategory" class="text-[10px] tracking-widest uppercase bg-stone-900 text-white px-3 py-1 rounded inline-block mb-4 font-mono">Category</span>
+            <h3 id="modalTitle" class="text-2xl md:text-3xl font-light tracking-tight text-stone-900 mb-2">Project Title</h3>
+            <p id="modalMeta" class="text-stone-400 text-xs font-mono mb-6">Year / Location</p>
+            
+            <div class="h-[1px] w-12 bg-stone-900 mb-6"></div>
+
+            <div class="space-y-4 text-stone-600 text-sm font-light leading-relaxed">
+              <p id="modalDesc">Detailed description goes here.</p>
+              <p id="modalDetail" class="italic text-stone-500 border-l-2 border-stone-200 pl-4">"건축주의 정성스러운 지향점과 대지가 간직했던 바람이 함께 빚어낸 따뜻한 한 편의 서사시입니다."</p>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-8 border-t border-stone-100 grid grid-cols-2 gap-4 text-xs">
+            <div>
+              <span class="text-stone-400 block mb-1">대지 면적</span>
+              <p id="modalArea" class="font-medium text-stone-800">000 ㎡</p>
+            </div>
+            <div>
+              <span class="text-stone-400 block mb-1">주요 구조</span>
+              <p id="modalStructure" class="font-medium text-stone-800">노출 콘크리트 및 중목 구조</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Lucide 아이콘 초기화
+    lucide.createIcons();
+
+    // 모바일 메뉴 토글
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+    let isMenuOpen = false;
+
+    function toggleMobileMenu() {
+      isMenuOpen = !isMenuOpen;
+      if (isMenuOpen) {
+        mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+        menuIcon.setAttribute('data-lucide', 'x');
+      } else {
+        mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+        menuIcon.setAttribute('data-lucide', 'menu');
+      }
+      lucide.createIcons();
+    }
+
+    // 네비게이션 스크롤 스타일 변경
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 50) {
+        nav.classList.add('bg-white/95', 'shadow-sm', 'h-16');
+        nav.classList.remove('h-20');
+      } else {
+        nav.classList.remove('bg-white/95', 'shadow-sm', 'h-16');
+        nav.classList.add('h-20');
+      }
+    });
+
+    // 프로젝트 카테고리 필터링
+    function filterProjects(category) {
+      const items = document.querySelectorAll('.project-item');
+      const buttons = document.querySelectorAll('.filter-btn');
+
+      // 버튼 활성화 스타일 업데이트
+      buttons.forEach(btn => {
+        if (btn.textContent.trim().toLowerCase() === category) {
+          btn.className = 'filter-btn px-4 py-2 rounded-full bg-stone-900 text-white font-medium transition-all';
+        } else {
+          btn.className = 'filter-btn px-4 py-2 rounded-full border border-stone-200 text-stone-600 hover:border-stone-900 transition-all';
+        }
+      });
+
+      // 'ALL' 예외 처리
+      if (category === 'all') {
+        buttons[0].className = 'filter-btn px-4 py-2 rounded-full bg-stone-900 text-white font-medium transition-all';
+      }
+
+      // 아이템 필터링
+      items.forEach(item => {
+        const itemCategory = item.getAttribute('data-category');
+        if (category === 'all' || itemCategory === category) {
+          item.style.display = 'block';
+          setTimeout(() => { item.style.opacity = '1'; }, 50);
+        } else {
+          item.style.opacity = '0';
+          setTimeout(() => { item.style.display = 'none'; }, 300);
+        }
+      });
+    }
+
+    // 프로젝트 상세 정보 데이터베이스 (Mock)
+    const projectDatabase = [
+      {
+        title: "여백의 가로막",
+        category: "RESIDENTIAL",
+        meta: "2025 / 경기 양평군 서종면",
+        desc: "양평의 험준한 산악 경사를 극복하고, 마당과 거실의 일체를 주안점으로 두어 설계된 세컨하우스입니다. 거대한 수평 노출 콘크리트 판이 숲의 정취를 프레임처럼 담아냅니다.",
+        detail: "“지친 도심의 소음에서 벗어나 나직한 자연 속에 머물 수 있도록 창의 크기와 높이를 정성스레 조율해 주신 덕분에 제 매일이 안온해졌습니다.” — 건축주 소감",
+        area: "대지 540㎡ / 연면적 125㎡",
+        structure: "철근콘크리트 조 + 목조 하이브리드",
+        svg: `<svg viewBox="0 0 100 100" class="w-48 h-48 stroke-stone-800 fill-none stroke-1">
+                <rect x="10" y="50" width="80" height="35" />
+                <line x1="10" y1="50" x2="50" y2="20" />
+                <line x1="50" y1="20" x2="90" y2="50" />
+                <line x1="30" y1="50" x2="30" y2="85" />
+                <line x1="70" y1="50" x2="70" y2="85" />
+              </svg>`
+      },
+      {
+        title: "콘크리트 온실",
+        category: "COMMERCIAL",
+        meta: "2024 / 서울 성동구 성수동",
+        desc: "러프한 인더스트리얼 성수동 골목길에 자리잡은 미니멀한 Monolith(단일 기둥) 오피스입니다. 외부는 차갑고 웅장하지만 내부에는 거대한 대나무 정원이 펼쳐집니다.",
+        detail: "“유리와 콘크리트, 그리고 청명하게 조각된 햇살이 근무하는 팀원들에게 크리에이티브한 긴장과 편안함을 동시에 선물합니다.” — 대표 인터뷰",
+        area: "대지 320㎡ / 연면적 950㎡",
+        structure: "철근콘크리트 구조 (노출 매트공법)",
+        svg: `<svg viewBox="0 0 100 100" class="w-48 h-48 stroke-stone-800 fill-none stroke-1">
+                <rect x="25" y="15" width="50" height="75" />
+                <line x1="25" y1="40" x2="75" y2="40" />
+                <line x1="25" y1="65" x2="75" y2="65" />
+                <circle cx="50" cy="50" r="10" />
+              </svg>`
+      },
+      {
+        title: "빛의 우물 도서관",
+        category: "CULTURAL",
+        meta: "2024 / 제주 서귀포시 안덕면",
+        desc: "제주의 비바람으로부터 안전한 동굴 같은 공간을 만들되, 중앙의 상징적인 하늘정원을 통해 유입된 보석 같은 아침 빛줄기가 책장을 은은하게 비추도록 배치한 문화 갤러리 도서관입니다.",
+        detail: "“지나가던 구름과 빗방울 소리마저 건축의 리듬감이 되어 마음을 맑고 단단하게 어루만져 줍니다.” — 방문객 방명록 발췌",
+        area: "대지 1,200㎡ / 연면적 680㎡",
+        structure: "제주 현무암 석재 마감 + 철골조",
+        svg: `<svg viewBox="0 0 100 100" class="w-48 h-48 stroke-stone-800 fill-none stroke-1">
+                <circle cx="50" cy="50" r="40" />
+                <rect x="35" y="35" width="30" height="30" />
+                <line x1="10" y1="50" x2="90" y2="50" />
+              </svg>`
+      },
+      {
+        title: "숨바꼭질 집",
+        category: "RESIDENTIAL",
+        meta: "2023 / 경기 성남시 판교동",
+        desc: "외벽은 사생활 침해를 최소화하도록 철저히 가리고 개구부를 숨겼지만, 대문을 열고 진입하는 순간 수려하게 가꾸어진 웅장한 가옥의 중심 마당이 드러나는 반전이 매력적인 단독주택입니다.",
+        detail: "“가장 개인적이고 사적인 생활을 편안히 지키면서도, 따뜻하게 쏟아지는 마당의 볕을 사계절 누릴 수 있습니다.” — 건축가 코멘트",
+        area: "대지 280㎡ / 연면적 185㎡",
+        structure: "친환경 경량 목구조 + 점토 벽돌타일",
+        svg: `<svg viewBox="0 0 100 100" class="w-48 h-48 stroke-stone-800 fill-none stroke-1">
+                <rect x="20" y="20" width="60" height="60" />
+                <rect x="40" y="40" width="20" height="20" />
+                <line x1="20" y1="20" x2="40" y2="40" />
+                <line x1="80" y1="20" x2="60" y2="40" />
+                <line x1="20" y1="80" x2="40" y2="60" />
+                <line x1="80" y1="80" x2="60" y2="60" />
+              </svg>`
+      },
+      {
+        title: "한옥의 격자 갤러리",
+        category: "COMMERCIAL",
+        meta: "2023 / 서울 종로구 삼청동",
+        desc: "삼청동 기와지락의 처마 곡선들을 정면 통유리에 그대로 투영하고, 내부에는 세련된 목제 루버(Louver)를 사선 방향으로 교차 배치하여 빛의 유희를 극대화한 아트 브랜드 쇼룸입니다.",
+        detail: "“오랜 역사와 모던한 현재가 만나는 최상의 교차점을 찾기 위한 사색의 깊이가 담겼습니다.” — 미술 비평지 게재",
+        area: "대지 190㎡ / 연면적 310㎡",
+        structure: "한식 한옥 목구조 보강 + 글라스 커튼월",
+        svg: `<svg viewBox="0 0 100 100" class="w-48 h-48 stroke-stone-800 fill-none stroke-1">
+                <polygon points="50,10 90,45 10,45" />
+                <line x1="30" y1="45" x2="30" y2="90" />
+                <line x1="70" y1="45" x2="70" y2="90" />
+                <line x1="10" y1="90" x2="90" y2="90" />
+                <line x1="20" y1="55" x2="80" y2="55" />
+              </svg>`
+      },
+      {
+        title: "고원 미술관",
+        category: "CULTURAL",
+        meta: "2022 / 강원 평창군 대관령면",
+        desc: "해발 700m 청정 자연 속에 길게 뻗은 선형(Linear) 구조의 박물관입니다. 짙은 숲길을 걷는 도중 우연한 만남처럼 등장하도록 수목의 보존 위치에 맞춰 건물의 축을 분할 전개했습니다.",
+        detail: "“건축이 스스로 도드라지지 않고, 마치 태초부터 평창의 고원에 자연스레 자라났던 것처럼 우아하게 풍경에 녹아들었습니다.” — 심사단 평론",
+        area: "대지 4,500㎡ / 연면적 1,120㎡",
+        structure: "무근 콘크리트 코팅 마감 + 코르텐 강판",
+        svg: `<svg viewBox="0 0 100 100" class="w-48 h-48 stroke-stone-800 fill-none stroke-1">
+                <line x1="5" y1="50" x2="95" y2="50" />
+                <rect x="20" y="30" width="25" height="40" />
+                <rect x="55" y="40" width="25" height="30" />
+              </svg>`
+      }
+    ];
+
+    // 모달 제어 함수들
+    const modal = document.getElementById('projectModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalMeta = document.getElementById('modalMeta');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalDetail = document.getElementById('modalDetail');
+    const modalArea = document.getElementById('modalArea');
+    const modalStructure = document.getElementById('modalStructure');
+    const modalVisual = document.getElementById('modalVisual');
+
+    function openProjectModal(index) {
+      const data = projectDatabase[index];
+      if (!data) return;
+
+      modalCategory.innerText = data.category;
+      modalTitle.innerText = data.title;
+      modalMeta.innerText = data.meta;
+      modalDesc.innerText = data.desc;
+      modalDetail.innerText = data.detail;
+      modalArea.innerText = data.area;
+      modalStructure.innerText = data.structure;
+      modalVisual.innerHTML = data.svg;
+
+      // 모달 열기 효과
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      document.body.style.overflow = 'hidden'; // 뒷배경 스크롤 방지
+    }
+
+    function closeProjectModal() {
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      document.body.style.overflow = ''; // 뒷배경 스크롤 재개
+    }
+
+    // 모달 바깥부분 터치/클릭 시 닫기
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closeProjectModal();
+      }
+    });
+
+    // 문의 제출 처리 및 부드러운 피드백 제공
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      
+      const form = document.getElementById('contactForm');
+      const successBox = document.getElementById('successBox');
+
+      // 실제 백엔드 연동을 대체하는 UI 트랜지션
+      form.style.opacity = '0.3';
+      form.style.pointerEvents = 'none';
+
+      setTimeout(() => {
+        form.classList.add('hidden');
+        successBox.classList.remove('hidden');
+        // 부드럽게 나타나는 애니메이션
+        setTimeout(() => { successBox.classList.add('opacity-100'); }, 50);
+      }, 1200);
+    }
+  </script>
+</body>
+</html>
